@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080117-C841-AmbientDegreeComparisonForASymmetricUnimodalPolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $f\\in\\mathbb R[q]$ have degree $d$ and coefficients $a_i=[q^i]f$ with $a_i\\ge0$, symmetric ($a_i=a_{d-i}$ for $0\\le i\\le d$) and unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$. Let $D\\ge d$ be an integer. Then $[q^{D-r}]f\\le[q^r]f$ for every integer $r\\ge0$ with $2r<D$ (coefficients outside $[0,d]$ are $0$).",
+          "title": "Ambient-degree comparison for a symmetric unimodal polynomial",
+          "value": "In a sum of polynomials of different degrees, each summand must be compared against the degree of the whole sum, not its own degree. This lemma shows that a symmetric unimodal summand still satisfies the reflection inequality at the larger ambient degree. The requirement that the summand's degree not exceed the ambient degree is essential: the square of one plus the variable, with the false ambient degree one, would require two to be at most one.\n\nIf the reflected position, the ambient degree minus the given exponent, exceeds the degree of the polynomial, the left side is zero and there is nothing to prove. Otherwise use symmetry to rewrite the coefficient at the reflected position as the coefficient at the polynomial's degree minus the reflected position; since the polynomial's degree is at most the ambient degree, this index is at most the given exponent, and the two indices sum to at most the polynomial's degree, so unimodality gives the inequality."
+        },
+        "zh": {
+          "statement": "设 $f\\in\\mathbb R[q]$ 的次数为 $d$，系数 $a_i=[q^i]f$ 满足 $a_i\\ge0$，对称（对 $0\\le i\\le d$ 有 $a_i=a_{d-i}$），且单峰，具体为：只要 $0\\le i\\le j$ 且 $i+j\\le d$ 就有 $a_i\\le a_j$。设整数 $D\\ge d$。则对每个整数 $r\\ge0$ 且 $2r<D$，有 $[q^{D-r}]f\\le[q^r]f$（$[0,d]$ 之外的系数为 $0$）。",
+          "title": "对称单峰多项式的外围次数比较",
+          "value": "在不同次数多项式的和中，每一项都必须与整个和的次数而不是自身次数相比较。该引理表明对称单峰项在更大的外围次数下仍满足反射不等式。该项次数不超过外围次数这一条件是必要的：一加变量的平方若取错误的外围次数一，将要求二不超过一。\n\n若对称位置（外围次数减去给定指数）超过多项式的次数，左边为零，无需证明。否则利用对称性，把对称位置处的系数改写为在多项式次数减去对称位置所得指数处的系数；由于多项式次数不超过外围次数，这一指标不超过给定指数，且两个指标之和不超过多项式次数，于是由单峰性得到不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 116–118",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang in this note.",
+        "revision": "ecc228c1c2fd9caa9eeccf197ded9f4cc7013303",
+        "sha256": "b6a822b51cb1836bfa07c3d4b8df3cbfa54a2d2debac9903b78f4cf028d83cf0"
+      },
+      "state": "preparing",
+      "target_digest": "d969ff88a2330bf931f2a19c4299245757263f092b8a1d01f5979af0d0e72c17"
+    }
+  }
 }
