@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f\\in\\mathbb R[q]$ have degree $d$ and coefficients $a_i=[q^i]f$ with $a_i\\ge0$, symmetric ($a_i=a_{d-i}$ for $0\\le i\\le d$) and unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$. Let $D\\ge d$ be an integer. Then $[q^{D-r}]f\\le[q^r]f$ for every integer $r\\ge0$ with $2r<D$ (coefficients outside $[0,d]$ are $0$).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Polynomial\n\n/-- Lemma (ambient degree): if $f$ has nonnegative, symmetric unimodal coefficients\n(note.tex §2: $a_i = a_{d-i}$, and $a_i \\le a_j$ whenever $0 \\le i \\le j$, $i+j \\le d$) and\ndegree $d \\le D$, then $[q^{D-r}]f \\le [q^r]f$ for every $r \\ge 0$ with $2r < D$. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (f : ℝ[X]) (D : ℕ),\n    (∀ i : ℕ, 0 ≤ f.coeff i) →\n    (∀ i : ℕ, i ≤ f.natDegree → f.coeff i = f.coeff (f.natDegree - i)) →\n    (∀ i j : ℕ, i ≤ j → i + j ≤ f.natDegree → f.coeff i ≤ f.coeff j) →\n    f.natDegree ≤ D →\n    ∀ r : ℕ, 2 * r < D → f.coeff (D - r) ≤ f.coeff r\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ecc228c1c2fd9caa9eeccf197ded9f4cc7013303",
+  "reading": {
+    "en": {
+      "contribution": "If the reflected position, the ambient degree minus the given exponent, exceeds the degree of the polynomial, the left side is zero and there is nothing to prove. Otherwise use symmetry to rewrite the coefficient at the reflected position as the coefficient at the polynomial's degree minus the reflected position; since the polynomial's degree is at most the ambient degree, this index is at most the given exponent, and the two indices sum to at most the polynomial's degree, so unimodality gives the inequality.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang in this note.",
+      "motivation": "In a sum of polynomials of different degrees, each summand must be compared against the degree of the whole sum, not its own degree. This lemma shows that a symmetric unimodal summand still satisfies the reflection inequality at the larger ambient degree. The requirement that the summand's degree not exceed the ambient degree is essential: the square of one plus the variable, with the false ambient degree one, would require two to be at most one.",
+      "statement": "Let $f\\in\\mathbb R[q]$ have degree $d$ and coefficients $a_i=[q^i]f$ with $a_i\\ge0$, symmetric ($a_i=a_{d-i}$ for $0\\le i\\le d$) and unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$. Let $D\\ge d$ be an integer. Then $[q^{D-r}]f\\le[q^r]f$ for every integer $r\\ge0$ with $2r<D$ (coefficients outside $[0,d]$ are $0$).",
+      "title": "Ambient-degree comparison for a symmetric unimodal polynomial"
+    },
+    "zh": {
+      "contribution": "若对称位置（外围次数减去给定指数）超过多项式的次数，左边为零，无需证明。否则利用对称性，把对称位置处的系数改写为在多项式次数减去对称位置所得指数处的系数；由于多项式次数不超过外围次数，这一指标不超过给定指数，且两个指标之和不超过多项式次数，于是由单峰性得到不等式。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 在本文中证明。",
+      "motivation": "在不同次数多项式的和中，每一项都必须与整个和的次数而不是自身次数相比较。该引理表明对称单峰项在更大的外围次数下仍满足反射不等式。该项次数不超过外围次数这一条件是必要的：一加变量的平方若取错误的外围次数一，将要求二不超过一。",
+      "statement": "设 $f\\in\\mathbb R[q]$ 的次数为 $d$，系数 $a_i=[q^i]f$ 满足 $a_i\\ge0$，对称（对 $0\\le i\\le d$ 有 $a_i=a_{d-i}$），且单峰，具体为：只要 $0\\le i\\le j$ 且 $i+j\\le d$ 就有 $a_i\\le a_j$。设整数 $D\\ge d$。则对每个整数 $r\\ge0$ 且 $2r<D$，有 $[q^{D-r}]f\\le[q^r]f$（$[0,d]$ 之外的系数为 $0$）。",
+      "title": "对称单峰多项式的外围次数比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080117-C841-AmbientDegreeComparisonForASymmetricUnimodalPolynomial",
+  "review_scope": {
+    "boundary_cases": "$D=\\deg f$ allowed; $r=0$ allowed; $2r=D$ excluded. If $D-r>d$ the left side is $0$.",
+    "correspondence": {
+      "conclusion": "$[q^{D-r}]f\\le[q^r]f$ for $0\\le r$, $2r<D$.",
+      "correspondence": "The hypotheses are nonnegativity, symmetry about natDegree and the source's equivalent unimodality form, together with `f.natDegree ≤ D`, exactly as in the Lemma; the conclusion `∀ r, 2*r < D → coeff (D - r) ≤ coeff r` is the source's inequality for 0 ≤ r, 2r < D with exact ℕ subtraction. The degree bound is kept (the source stresses it is essential), and the statement is nonvacuous, e.g. f = (1+q)^2, D = 3.",
+      "definitions": "Nonnegative symmetric unimodal coefficients for $f$ of degree $d$: $a_i\\ge0$, $a_i=a_{d-i}$ for $0\\le i\\le d$, and (source's equivalent form) $a_i\\le a_j$ whenever $0\\le i\\le j$, $i+j\\le d$. $[q^i]f$ is the coefficient of $q^i$.",
+      "hypotheses": "$f$ has nonnegative symmetric unimodal coefficients; $\\deg f\\le D$.",
+      "reviewer": "site-review-BwPCc3RGn-s_Ix_KMXQUZHeEb0s25B05PLKTtFhukTo",
+      "scope": "Original curated target direct-bf07b72e6ff15b4926debabd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $f\\in\\mathbb R[q]$ have degree $d$ and coefficients $a_i=[q^i]f$ with $a_i\\ge0$, symmetric ($a_i=a_{d-i}$ for $0\\le i\\le d$) and unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$. Let $D\\ge d$ be an integer. Then $[q^{D-r}]f\\le[q^r]f$ for every integer $r\\ge0$ with $2r<D$ (coefficients outside $[0,d]$ are $0$)."
+    },
+    "dependencies": "Symmetry and increase toward the center.",
+    "domains": "$f\\in\\mathbb R[q]$, $D,r\\in\\mathbb N$.",
+    "nonvacuity": "Any product of q-integers (c4), e.g. $f=(1+q)^2$ with $D=3$; the source notes that the degree bound is essential: $(1+q)^2$ with false bound $D=1$ would require $2\\le1$.",
+    "preparer": "site-publication-ecc228c1c2fd9caa9eeccf197ded9f4cc7013303",
+    "reviewer": "site-review-BwPCc3RGn-s_Ix_KMXQUZHeEb0s25B05PLKTtFhukTo",
+    "source_sha256": "b6a822b51cb1836bfa07c3d4b8df3cbfa54a2d2debac9903b78f4cf028d83cf0",
+    "target_digest": "d969ff88a2330bf931f2a19c4299245757263f092b8a1d01f5979af0d0e72c17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 116–118",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang in this note.",
+    "revision": "ecc228c1c2fd9caa9eeccf197ded9f4cc7013303",
+    "sha256": "b6a822b51cb1836bfa07c3d4b8df3cbfa54a2d2debac9903b78f4cf028d83cf0"
+  },
+  "source_digest": "b6a822b51cb1836bfa07c3d4b8df3cbfa54a2d2debac9903b78f4cf028d83cf0",
+  "sources": {
+    "README.md": {
+      "sha256": "b6a822b51cb1836bfa07c3d4b8df3cbfa54a2d2debac9903b78f4cf028d83cf0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- Lemma (ambient degree): if $f$ has nonnegative, symmetric unimodal coefficients\n(note.tex §2: $a_i = a_{d-i}$, and $a_i \\le a_j$ whenever $0 \\le i \\le j$, $i+j \\le d$) and\ndegree $d \\le D$, then $[q^{D-r}]f \\le [q^r]f$ for every $r \\ge 0$ with $2r < D$. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (f : ℝ[X]) (D : ℕ),\n    (∀ i : ℕ, 0 ≤ f.coeff i) →\n    (∀ i : ℕ, i ≤ f.natDegree → f.coeff i = f.coeff (f.natDegree - i)) →\n    (∀ i j : ℕ, i ≤ j → i + j ≤ f.natDegree → f.coeff i ≤ f.coeff j) →\n    f.natDegree ≤ D →\n    ∀ r : ℕ, 2 * r < D → f.coeff (D - r) ≤ f.coeff r\n",
+    "state": "preparing",
+    "target_digest": "d969ff88a2330bf931f2a19c4299245757263f092b8a1d01f5979af0d0e72c17"
+  },
+  "target_id": "proposition"
+}
